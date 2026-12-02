@@ -6,6 +6,7 @@ import TestimonialCard from './TestimonialCard';
 import ProjectModal from './ProjectModal';
 import StatsSection from './StatsSection';
 import Icon from '@/components/ui/AppIcon';
+import { googleReviews } from '@/data/googleReviews';
 
 interface Project {
   id: number;
@@ -276,48 +277,18 @@ const PortfolioInteractive = () => {
     },
   ];
 
-  const testimonials: Testimonial[] = [
-    {
-      id: 1,
-      clientName: 'Иван Кузманов',
-      projectType: 'Изкопни работи за жилищна сграда',
-      rating: 5,
-      comment: 'Изключително професионален екип! Работата беше завършена в срок и с високо качество. Теренът беше подготвен перфектно за следващите етапи на строителството. Препоръчвам D&D Construction на всеки, който търси надеждни изпълнители.',
-      date: '20.11.2024',
-    },
-    {
-      id: 2,
-      clientName: 'Мария Миткова',
-      projectType: 'Почистване строителен обект',
-      rating: 5,
-      comment: 'Бързо и качествено обслужване. Обектът беше почистен до последния детайл. Екипът работи организирано и спазва всички срокове. Много съм доволна от резултата!',
-      date: '02.11.2024',
-    },
-    {
-      id: 3,
-      clientName: 'Георги Делев',
-      projectType: 'Заравняване терен за паркинг',
-      rating: 5,
-      comment: 'Отлична работа! Теренът беше заравнен перфектно с правилен наклон за отводняване. Използваха модерна техника и работата приключи дори по-рано от планираното. Силно препоръчвам!',
-      date: '10.12.2025',
-    },
-    {
-      id: 4,
-      clientName: 'Стоян Иванов',
-      projectType: 'Транспорт строителни материали',
-      rating: 5,
-      comment: 'Перфектна логистика и точност при доставките. Всички материали пристигнаха в отлично състояние и точно навреме. Комуникацията с екипа беше безпроблемна. Благодаря за професионализма!',
-      date: '25.11.2025',
-    },
-    {
-      id: 5,
-      clientName: 'Кристиян Петров',
-      projectType: 'Поставяне на отводнителни канали',
-      rating: 5,
-      comment: 'Бързи, точни, добра комуникация и ясно поставени очаквания. Постараха се доста при инсталирането на отводнителен канал на паркинг с гаражи. Положихме бетон върху асфалта и изчистихме всичко. Добра цена, много добро качество. Усеща се как се грижат за клиентите си.',
-      date: '20.10.2026',
-    },
-  ];
+  // Реални отзиви от Google (src/data/googleReviews.ts) – само по-подробните
+  const testimonials: Testimonial[] = googleReviews
+    .filter((r) => r.text.length > 150)
+    .slice(0, 6)
+    .map((r) => ({
+      id: r.id,
+      clientName: r.name,
+      projectType: 'Отзив в Google',
+      rating: r.rating,
+      comment: r.text,
+      date: r.date,
+    }));
 
   const stats: Stats = {
     totalProjects: 30,
