@@ -116,7 +116,7 @@ export default function Homepage() {
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: '5.0',
-      reviewCount: '13',
+      reviewCount: '14',
       bestRating: '5',
       worstRating: '1',
     },

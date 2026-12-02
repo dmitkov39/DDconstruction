@@ -3,64 +3,12 @@
 import React, { useState, useEffect } from 'react';
 import Icon from '@/components/ui/AppIcon';
 
-interface Testimonial {
-  id: number;
-  name: string;
-  role: string;
-  company: string;
-  rating: number;
-  text: string;
-  project: string;
-  date: string;
-}
-
-// ✅ Обнови тези отзиви с реалните от Google My Business
-const testimonials: Testimonial[] = [
-  {
-    id: 1,
-    name: 'Stiliyan Zlatanov',
-    role: 'Собственик',
-    company: 'къша София',
-    rating: 5,
-    text: 'Доволен съм от услугата. Изкопът и отводнителната система бяха направени бързо и качествено.Препоръчвам!.',
-    project: 'Изкоп за басейн',
-    date: '15.11.2024',
-  },
-  {
-    id: 2,
-    name: 'Крис Тепеликян',
-    company:"Къща София",
-    rating: 5,
-    text: 'Работата с екипа беше истинско удоволствие, изключително бърза реакция и бързо начало на работния процес. Още от самото начало разбраха точно какво трябва да се направи, въпреки че в нашия случай казусът беше по-необичаен.Ставаше въпрос за изхвърляне на смесени отпадъци и подреждане на останали вещи в двора, а крайният резултат беше фантастичен. В рамките на един ден свършиха работа, която иначе можеше да се проточи във времето.',
-    date: '12.01.2026',
-  },
-  {
-    id: 3,
-    name: 'Георги Димитров',
-    role: 'Собственик',
-    company: 'Къща',
-    rating: 5,
-    text: 'Използвахме D&D Construction за изкопни услуги в с. Петково, област София. Работиха с мини багер и направиха изкоп за тесни основи на ограда. Реагираха бързо, спазиха срока и работиха много прецизно, пазейки нашата собственост. Препоръчвам ги за изкопни работи с малък багер в София и района.Препоръчвам!.',
-    project: 'Къща - с.Петково',
-    date: '10.03.2026',
-  },
-  {
-    id: 4,
-    name: 'Елена Стоянова',
-    role: 'Собственик',
-    company: 'Частна вила Пловдив',
-    rating: 5,
-    text: 'Изградихме басейн в двора с помощта на D&D Construction. От изкопите до финалното заравняване - всичко беше направено перфектно. Много сме доволни от резултата!',
-    project: 'Изкоп и подготовка за басейн',
-    date: '20.09.2025',
-  },
-];
-
-const GOOGLE_REVIEWS_URL =
-  'https://www.google.com/maps/place/D%26D+constructiongp+-+%D0%B8%D0%B7%D0%BA%D0%BE%D0%BF%D0%BD%D0%B8+%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B8%26%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82+%D0%BD%D0%B0+%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8/@42.6418455,23.6162115,17z/data=!4m6!3m5!1s0x83e0a61756d826e5:0x2adb16d19b94df86!8m2!3d42.6418455!4d23.6162115!16s%2Fg%2F11ywd83xbq#lrd=0x83e0a61756d826e5:0x2adb16d19b94df86,1';
-
-const TOTAL_RATING = 5.0;
-const TOTAL_REVIEWS = 13;
+import {
+  googleReviews as testimonials,
+  GOOGLE_RATING as TOTAL_RATING,
+  GOOGLE_REVIEW_COUNT as TOTAL_REVIEWS,
+  GOOGLE_REVIEWS_URL,
+} from '@/data/googleReviews';
 
 const TestimonialsCarousel = () => {
   const [isHydrated, setIsHydrated] = useState(false);
@@ -113,7 +61,7 @@ const TestimonialsCarousel = () => {
           </h2>
 
           <p className="text-lg text-white/75 font-sans">
-           Над 30 успешно завършени проекта и десетки доволни клиенти в София и региона
+           Реални отзиви от нашия профил в Google – 5,0 от 5 звезди
         </p>
         </div>
 
@@ -136,7 +84,7 @@ const TestimonialsCarousel = () => {
             <div className="flex flex-col items-start">
               <span className="text-xs text-muted-foreground font-sans leading-none mb-1">Google отзиви</span>
               <div className="flex items-center gap-2">
-                <span className="text-lg font-heading font-bold text-foreground leading-none">{TOTAL_RATING}</span>
+                <span className="text-lg font-heading font-bold text-foreground leading-none">{TOTAL_RATING.toFixed(1).replace('.', ',')}</span>
                 <div className="flex items-center gap-0.5">
                   {[...Array(5)].map((_, i) => (
                     <Icon key={i} name="StarIcon" size={16} className="text-yellow-400" variant="solid" />
@@ -179,16 +127,12 @@ const TestimonialsCarousel = () => {
                       {currentTestimonial.name}
                     </div>
                     <div className="text-sm text-muted-foreground font-sans">
-                      {currentTestimonial.role} • {currentTestimonial.company}
+                      Отзив в Google
                     </div>
                   </div>
 
                   <div className="flex items-center justify-between pt-4 border-t border-border">
                     <div className="flex items-center space-x-4">
-                      <div className="flex items-center space-x-2 text-sm text-muted-foreground">
-                        <Icon name="BriefcaseIcon" size={16} />
-                        <span className="font-sans">{currentTestimonial.project}</span>
-                      </div>
                       <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                         <Icon name="CalendarIcon" size={16} />
                         <span className="font-sans">{currentTestimonial.date}</span>
