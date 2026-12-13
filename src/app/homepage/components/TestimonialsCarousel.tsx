@@ -106,10 +106,6 @@ const TestimonialsCarousel = () => {
         <div className="max-w-5xl mx-auto">
           <div className="relative bg-card rounded-2xl shadow-xl overflow-hidden">
             <div className="p-8 lg:p-12 relative">
-              <div className="absolute top-8 right-8 text-primary/10">
-                <Icon name="ChatBubbleLeftIcon" size={80} variant="solid" />
-              </div>
-
               <div className="relative z-10">
                 <div className="flex items-center space-x-1 mb-6">
                   {[...Array(currentTestimonial.rating)].map((_, i) => (
