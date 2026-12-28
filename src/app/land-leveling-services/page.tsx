@@ -5,7 +5,7 @@ const SITE_URL = 'https://www.ddconstructiongp.com';
 const PAGE_URL = `${SITE_URL}/land-leveling-services`;
 
 export const metadata: Metadata = {
-  title: 'Заравняване на терени',
+  title: 'Заравняване на терени в София и региона',
   description:
     'Заравняване и нивелиране на дворове и парцели в София и региона – с правилни наклони за отводняване. Минибагер, скид-стий товарач и собствен самосвал.',
   keywords: [
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: PAGE_URL,
-    title: 'Заравняване на терени - D&D Construction',
+    title: 'Заравняване на терени в София | D&D Construction',
     description: 'Заравняване и нивелиране на дворове и парцели в София и региона.',
     locale: 'bg_BG',
   },
@@ -46,7 +46,7 @@ const faqs = [
 
 const config: ServicePageConfig = {
   hero: {
-    title: 'Заравняване на терени',
+    title: 'Заравняване на терени в София и региона',
     accent: '– с правилни наклони за отводняване',
     description:
       'Заравняваме и нивелираме дворове и парцели в София и региона. Подготвяме терена за строителство, настилки, трева и градина – с наклони, които отвеждат водата.',
@@ -164,6 +164,7 @@ const config: ServicePageConfig = {
         url: PAGE_URL,
         provider: {
           '@type': 'LocalBusiness',
+          '@id': `${SITE_URL}/#business`,
           name: 'D&D Construction',
           telephone: '+359878827128',
           url: SITE_URL,

@@ -2,7 +2,6 @@ const BRAND_NAME = 'D&D Construction';
 const SITE_URL = 'https://www.ddconstructiongp.com';
 
 import type { Metadata } from 'next';
-import Script from 'next/script';
 
 import Header from '@/components/common/Header';
 import HeroSection from '@/app/homepage/components/HeroSection';
@@ -15,7 +14,7 @@ import Footer from '@/app/homepage/components/Footer';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: `Оформяне на дворове и изкопни услуги в София | ${BRAND_NAME}`,
+  title: `Изкопни услуги и оформяне на дворове в София | ${BRAND_NAME}`,
   description:
     'Цялостно оформяне на двор в София и региона: изкопи, заравняване, подпорни стени, дренаж, ВиК, настилки и засаждане. Един изпълнител, собствена техника.',
   keywords: [
@@ -48,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: `${SITE_URL}/`,
-    title: `Оформяне на дворове и изкопни услуги в София | ${BRAND_NAME}`,
+    title: `Изкопни услуги и оформяне на дворове в София | ${BRAND_NAME}`,
     description:
       'Цялостно преобразяване на двора в София и региона – от първия изкоп до готов двор. Един изпълнител, собствена техника.',
     siteName: BRAND_NAME,
@@ -57,7 +56,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `Оформяне на дворове и изкопни услуги в София | ${BRAND_NAME}`,
+    title: `Изкопни услуги и оформяне на дворове в София | ${BRAND_NAME}`,
     description:
       'Цялостно преобразяване на двора в София и региона – от първия изкоп до готов двор.',
   },
@@ -78,8 +77,12 @@ export default function Homepage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
+    '@id': `${SITE_URL}/#business`,
     name: BRAND_NAME,
+    alternateName: 'D&D Construction GP',
     url: SITE_URL,
+    logo: `${SITE_URL}/assets/images/logo-full.png`,
+    image: `${SITE_URL}/assets/images/og-image.png`,
     telephone: '+359878827128',
     email: 'ddconstruction988@gmail.com',
     description:
@@ -108,9 +111,18 @@ export default function Homepage() {
     ],
     address: {
       '@type': 'PostalAddress',
+      postalCode: '1138',
+      addressLocality: 'София',
+      addressRegion: 'София-град',
       addressCountry: 'BG',
-      addressRegion: 'Софийска област',
     },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 42.6418455,
+      longitude: 23.6162115,
+    },
+    hasMap: 'https://www.google.com/maps?cid=3088087059006807942',
+    sameAs: ['https://www.google.com/maps?cid=3088087059006807942'],
     priceRange: '$$',
     openingHours: 'Mo-Su 07:00-20:00',
     aggregateRating: {
@@ -198,8 +210,7 @@ export default function Homepage() {
 
   return (
     <main className="min-h-screen">
-      <Script
-        id="ld-json-home"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />

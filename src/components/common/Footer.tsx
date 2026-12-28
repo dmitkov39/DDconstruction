@@ -33,6 +33,7 @@ const Footer = () => {
                 alt="D&D Construction"
                 width={1584}
                 height={514}
+                loading="lazy"
                 className="h-14 w-auto transition-transform duration-300 group-hover:scale-105"
               />
             </Link>

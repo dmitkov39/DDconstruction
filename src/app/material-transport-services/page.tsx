@@ -147,6 +147,7 @@ const config: ServicePageConfig = {
         url: PAGE_URL,
         provider: {
           '@type': 'LocalBusiness',
+          '@id': `${SITE_URL}/#business`,
           name: 'D&D Construction',
           telephone: '+359878827128',
           url: SITE_URL,

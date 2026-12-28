@@ -1,10 +1,15 @@
-'use client';
-
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/common/Header';
 import Footer from '@/app/homepage/components/Footer';
 import Icon from '@/components/ui/AppIcon';
+
+export const metadata: Metadata = {
+  title: 'Политика за поверителност',
+  description: 'Как D&D Construction събира, използва и пази личните данни, изпратени през сайта и формите за оферта.',
+  alternates: { canonical: 'https://www.ddconstructiongp.com/privacy-policy' },
+};
 
 interface SectionProps {
   title: string;

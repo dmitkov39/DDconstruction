@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import ProjectCard from './ProjectCard';
 import TestimonialCard from './TestimonialCard';
 import ProjectModal from './ProjectModal';
@@ -45,13 +45,8 @@ interface Stats {
 }
 
 const PortfolioInteractive = () => {
-  const [isHydrated, setIsHydrated] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>('Всички');
-
-  useEffect(() => {
-    setIsHydrated(true);
-  }, []);
 
   const projects: Project[] = [
     {
@@ -306,35 +301,13 @@ const PortfolioInteractive = () => {
       : projects.filter((p) => p.category === activeCategory);
 
   const handleViewDetails = (id: number) => {
-    if (!isHydrated) return;
     const project = projects.find((p) => p.id === id);
     setSelectedProject(project || null);
   };
 
   const handleCloseModal = () => {
-    if (!isHydrated) return;
     setSelectedProject(null);
   };
-
-  if (!isHydrated) {
-    return (
-      <div className="min-h-screen bg-background">
-        <div className="pt-20">
-          <div className="container mx-auto px-4 py-12">
-            <div className="animate-pulse space-y-8">
-              <div className="h-12 bg-muted rounded w-1/3"></div>
-              <div className="h-64 bg-muted rounded"></div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {[1, 2, 3, 4, 5, 6].map((i) => (
-                  <div key={i} className="h-96 bg-muted rounded"></div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <>
@@ -342,7 +315,7 @@ const PortfolioInteractive = () => {
         {/* Page header */}
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
-            Нашите проекти
+            Реализирани проекти в София и региона
           </h1>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             Разгледайте нашето портфолио от успешно завършени проекти. Всеки проект е доказателство за нашия професионализъм, качество и отдаденост към клиентите.
