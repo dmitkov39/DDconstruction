@@ -14,19 +14,12 @@ const HeroSection = ({ className = '' }: HeroSectionProps) => {
     >
       {/* Десктоп: снимката е фон зад текста */}
       <HeroImage
-
         src="/assets/images/hero-bg.jpg"
-
         alt="Минибагер Takeuchi TB016 и скид-стий товарач Gehl 4240E на обект"
-
         variant="desktop"
-
         width={1800}
-
         height={1013}
-
         className="hidden lg:block absolute inset-0 w-full h-full object-cover"
-
       />
       <div className="hidden lg:block absolute inset-0 bg-gradient-to-b from-[#00101f]/80 via-[#00101f]/60 to-[#00101f]/85"></div>
 
@@ -35,19 +28,12 @@ const HeroSection = ({ className = '' }: HeroSectionProps) => {
           {/* Мобилен: заглавието е върху леко замъглена снимка; десктоп: снимката е фон на цялата секция */}
           <div className="relative overflow-hidden -mx-4 px-4 py-14 sm:py-20 lg:m-0 lg:p-0 lg:overflow-visible">
             <HeroImage
-
               src="/assets/images/hero-bg.jpg"
-
               alt="Минибагер Takeuchi TB016 и скид-стий товарач Gehl 4240E на обект"
-
               variant="mobile"
-
               width={1800}
-
               height={1013}
-
               className="lg:hidden absolute inset-0 w-full h-full object-cover blur-[2px] scale-105"
-
             />
             <div className="lg:hidden absolute inset-0 bg-[#00101f]/55"></div>
             <h1 className="relative z-10 text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-heading font-bold leading-tight">
@@ -56,15 +42,15 @@ const HeroSection = ({ className = '' }: HeroSectionProps) => {
             </h1>
           </div>
 
-          <p className="text-lg lg:text-xl text-white/90 font-sans leading-relaxed max-w-3xl mx-auto">
+          <p className="hero-rise hero-rise-1 text-lg lg:text-xl text-white/90 font-sans leading-relaxed max-w-3xl mx-auto">
             Изкопи, заравняване, подпорни стени, дренаж, ВиК, настилки и засаждане на трева
             и растения – един изпълнител и една отговорност за целия двор.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <div className="hero-rise hero-rise-2 flex flex-col sm:flex-row gap-4 justify-center items-center">
             <a
               href="tel:+359878827128"
-              className="flex flex-col items-center justify-center px-10 py-4 bg-primary text-primary-foreground rounded-xl font-cta shadow-[0_0_30px_rgba(20,184,240,0.45)] hover:bg-opacity-90 transition-all duration-300 hover:scale-105 active:scale-95"
+              className="flex flex-col items-center justify-center px-10 py-4 bg-primary text-primary-foreground rounded-xl font-cta cta-breathe hover:bg-opacity-90 transition-all duration-300 hover:scale-105 active:scale-95"
             >
               <span className="flex items-center space-x-3 text-xl lg:text-2xl font-bold">
                 <Icon name="PhoneIcon" size={24} variant="solid" />
@@ -81,7 +67,7 @@ const HeroSection = ({ className = '' }: HeroSectionProps) => {
             </Link>
           </div>
 
-          <ul className="flex flex-col sm:flex-row flex-wrap justify-center gap-x-8 gap-y-3 pt-4 text-sm lg:text-base text-white/90">
+          <ul className="hero-rise hero-rise-3 flex flex-col sm:flex-row flex-wrap justify-center gap-x-8 gap-y-3 pt-4 text-sm lg:text-base text-white/90">
             <li className="flex items-center justify-center space-x-2">
               <Icon name="CheckCircleIcon" size={20} className="text-[#ffd23f]" variant="solid" />
               <span>5.0 в Google · 14 отзива</span>

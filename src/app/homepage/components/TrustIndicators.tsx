@@ -1,6 +1,15 @@
 import React from 'react';
 import Icon from '@/components/ui/AppIcon';
 import AppImage from '@/components/ui/AppImage';
+import CountUp from '@/components/ui/CountUp';
+import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '@/data/googleReviews';
+
+const stats = [
+  { value: GOOGLE_RATING, decimals: 1, suffix: '', label: 'Оценка в Google', icon: 'StarIcon', color: 'text-[#f5b301]' },
+  { value: GOOGLE_REVIEW_COUNT, decimals: 0, suffix: '', label: 'Отзива от клиенти', icon: 'ChatBubbleLeftRightIcon', color: 'text-primary' },
+  { value: 30, decimals: 0, suffix: '+', label: 'Завършени проекта', icon: 'CheckBadgeIcon', color: 'text-success' },
+  { value: 5, decimals: 0, suffix: '+', label: 'Години опит', icon: 'CalendarDaysIcon', color: 'text-accent' },
+];
 
 interface Equipment {
   id: number;
@@ -55,6 +64,21 @@ const TrustIndicators = () => {
           </p>
         </div>
 
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 max-w-5xl mx-auto mb-12 lg:mb-16">
+          {stats.map((s) => (
+            <div
+              key={s.label}
+              className="bg-card rounded-2xl border border-border shadow-sm px-4 py-6 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+            >
+              <Icon name={s.icon as any} size={28} className={`${s.color} mx-auto mb-3`} variant="solid" />
+              <div className="text-4xl lg:text-5xl font-heading font-bold text-foreground leading-none">
+                <CountUp value={s.value} decimals={s.decimals} suffix={s.suffix} />
+              </div>
+              <div className="mt-2 text-sm lg:text-base text-muted-foreground font-sans">{s.label}</div>
+            </div>
+          ))}
+        </div>
+
         <div className="bg-card rounded-2xl p-8 lg:p-12 shadow-lg border border-border max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h3 className="text-2xl lg:text-3xl font-heading font-bold text-foreground mb-4">
@@ -69,7 +93,7 @@ const TrustIndicators = () => {
             {equipment.map((item) =>
             <div
               key={item.id}
-              className="group relative rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300">
+              className="group relative rounded-xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
 
                 <div className="relative h-64 overflow-hidden">
                   <AppImage

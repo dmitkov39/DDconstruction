@@ -68,7 +68,7 @@ const ProjectsPreview = () => {
           {projects.map((p) => (
             <figure
               key={p.image}
-              className="group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300"
+              className="group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img

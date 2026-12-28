@@ -1,1 +1,103 @@
 @import './tailwind.css';
+
+/* =========================================================
+   Анимации на сайта
+   - Всичко е само CSS; JS (MotionObserver) само добавя класа
+     .is-visible, когато секцията влезе в екрана.
+   - Без JS съдържанието се вижда нормално (класът .motion-ready
+     се слага от JS), така че Google и бавните телефони виждат всичко.
+   - Ако човек е изключил анимациите в телефона/компютъра си,
+     всичко спира (prefers-reduced-motion).
+   ========================================================= */
+
+/* ---------- 1. Hero: бавно приближаване на снимката (десктоп) + появяване на текста ---------- */
+/* На телефон снимката е замъглен фон под заглавието – там не я движим, за да не забавя зареждането. */
+@keyframes kenburns {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to   { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
+}
+.hero-kenburns      { animation: kenburns 22s ease-out both; will-change: transform; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-rise   { animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-rise-1 { animation-delay: 0.15s; }
+.hero-rise-2 { animation-delay: 0.35s; }
+.hero-rise-3 { animation-delay: 0.55s; }
+
+/* ---------- 2. „4 етапа“: линия с багер, етапите светват един по един ---------- */
+.stage-rail-fill   { transform-origin: left center; }
+.stage-rail-digger { left: 100%; }
+.stage-rail-dot {
+  background-color: var(--dot-color);
+  border-color: var(--dot-color);
+  color: #fff;
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* С JS: преди секцията да се види – празна линия, багерът в началото, сиви точки */
+.motion-ready [data-reveal]:not(.is-visible) .stage-rail-fill   { transform: scaleX(0); }
+.motion-ready [data-reveal]:not(.is-visible) .stage-rail-digger { left: 0%; }
+.motion-ready [data-reveal]:not(.is-visible) .stage-rail-dot {
+  background-color: #fff;
+  border-color: #d1d5db;
+  color: #9ca3af;
+}
+
+/* Когато секцията влезе в екрана – линията се пълни, багерът кара, точките светват */
+.motion-ready .is-visible .stage-rail-fill   { animation: rail-fill 2.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both; }
+.motion-ready .is-visible .stage-rail-digger { animation: rail-drive 2.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both; }
+.motion-ready .is-visible .stage-rail-digger img { animation: digger-bob 0.35s ease-in-out 0.2s 7 alternate; }
+.motion-ready .is-visible .stage-rail-dot {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--dot-color) 18%, transparent);
+  transition-delay: var(--dot-delay);
+}
+
+@keyframes rail-fill  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rail-drive { from { left: 0%; } to { left: 100%; } }
+@keyframes digger-bob { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-2px) rotate(-1.5deg); } }
+
+/* Картите на етапите изплуват една след друга (само когато има JS).
+   fill-mode „backwards“: след края анимацията не държи transform,
+   така че ефектът при посочване с мишката си работи нормално. */
+.stage-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.motion-ready [data-reveal]:not(.is-visible) .stage-card {
+  opacity: 0;
+}
+.motion-ready .is-visible .stage-card {
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--card-delay, 0s) backwards;
+}
+
+/* ---------- 6. Бутонът с телефона „диша“ ---------- */
+@keyframes cta-breathe {
+  0%, 100% { box-shadow: 0 0 22px rgba(25, 118, 210, 0.35), 0 0 0 0 rgba(25, 118, 210, 0.45); }
+  50%      { box-shadow: 0 0 34px rgba(25, 118, 210, 0.55), 0 0 0 10px rgba(25, 118, 210, 0); }
+}
+.cta-breathe { animation: cta-breathe 3.2s ease-in-out 1.5s infinite; }
+
+/* ---------- Без анимации, ако човек ги е изключил ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-kenburns,
+  .hero-rise,
+  .cta-breathe,
+  .motion-ready .is-visible .stage-rail-digger img,
+  .motion-ready .is-visible .stage-rail-fill,
+  .motion-ready .is-visible .stage-rail-digger {
+    animation: none !important;
+  }
+  .motion-ready [data-reveal] .stage-rail-fill   { transform: none !important; }
+  .motion-ready [data-reveal] .stage-rail-digger { left: 100% !important; }
+  .motion-ready [data-reveal] .stage-rail-dot {
+    background-color: var(--dot-color) !important;
+    border-color: var(--dot-color) !important;
+    color: #fff !important;
+    transition: none;
+  }
+  .motion-ready [data-reveal]:not(.is-visible) .stage-card { opacity: 1; }
+  .motion-ready .is-visible .stage-card { animation: none !important; }
+}

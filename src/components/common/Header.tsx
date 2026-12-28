@@ -84,7 +84,7 @@ const Header = ({ className = '' }: HeaderProps) => {
         </div>
       </div>
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-20">
+        <div className={`flex items-center justify-between transition-[height] duration-300 ${isScrolled ? 'h-20 lg:h-16' : 'h-20'}`}>
           <Link
             href="/"
             className="flex items-center space-x-3 group"
@@ -95,7 +95,7 @@ const Header = ({ className = '' }: HeaderProps) => {
               alt="D&D Construction – изкопни услуги и оформяне на дворове"
               width={732}
               height={197}
-              className="h-14 w-auto transition-transform duration-300 group-hover:scale-105"
+              className={`w-auto transition-all duration-300 group-hover:scale-105 ${isScrolled ? 'h-14 lg:h-11' : 'h-14'}`}
             />
           </Link>
 

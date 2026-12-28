@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import '../styles/index.css';
+import MotionObserver from '@/components/common/MotionObserver';
 
 const SITE_URL = 'https://www.ddconstructiongp.com';
 const BRAND_NAME = 'D&D Construction';
@@ -76,7 +77,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="bg">
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        {children}
+        <MotionObserver />
+      </body>
     </html>
   );
 }

@@ -64,7 +64,7 @@ const YELLOW = 'text-[#ffd23f]';
 const PhoneButton = ({ subtitle }: { subtitle?: string }) => (
   <a
     href="tel:+359878827128"
-    className="inline-flex flex-col items-center justify-center px-8 py-4 bg-primary text-primary-foreground rounded-xl font-cta font-bold shadow-[0_0_28px_rgba(25,118,210,0.55)] hover:bg-opacity-90 hover:scale-105 transition-all duration-300"
+    className="inline-flex flex-col items-center justify-center px-8 py-4 bg-primary text-primary-foreground rounded-xl font-cta font-bold cta-breathe hover:bg-opacity-90 hover:scale-105 transition-all duration-300"
   >
     <span className="flex items-center space-x-3 text-xl lg:text-2xl">
       <Icon name="PhoneIcon" size={26} variant="solid" />
@@ -87,7 +87,6 @@ const QuoteButton = () => (
 const ServiceHero = ({ hero }: { hero: HeroConfig }) => (
   <section className={`relative overflow-hidden ${NAVY} text-white pt-0 lg:pt-32 pb-12 lg:pb-20`}>
     <HeroImage
-
       src={hero.image}
 
       alt={hero.imageAlt}
@@ -107,7 +106,6 @@ const ServiceHero = ({ hero }: { hero: HeroConfig }) => (
       <div className="max-w-4xl mx-auto text-center space-y-6 lg:space-y-8">
         <div className="relative overflow-hidden -mx-4 px-4 py-14 sm:py-20 lg:m-0 lg:p-0 lg:overflow-visible">
           <HeroImage
-
             src={hero.image}
 
             alt={hero.imageAlt}
