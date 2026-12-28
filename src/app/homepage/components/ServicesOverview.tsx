@@ -136,7 +136,7 @@ const ServicesOverview = () => {
                     style={
                       {
                         '--dot-color': stage.green ? 'var(--color-success)' : 'var(--color-primary)',
-                        '--dot-delay': `${0.2 + (i / 3) * 2.4}s`,
+                        '--dot-delay': `${0.2 + (i / 3) * 2.95}s`,
                       } as React.CSSProperties
                     }
                   >
@@ -152,7 +152,7 @@ const ServicesOverview = () => {
             <Link
               key={stage.id}
               href={stage.href}
-              style={{ '--card-delay': `${0.15 + i * 0.6}s` } as React.CSSProperties}
+              style={{ '--card-delay': `${0.15 + i * 0.75}s` } as React.CSSProperties}
               className="stage-card group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-2 flex flex-col"
             >
               <div className="relative h-48 overflow-hidden">

@@ -47,9 +47,9 @@
 }
 
 /* Когато секцията влезе в екрана – линията се пълни, багерът кара, точките светват */
-.motion-ready .is-visible .stage-rail-fill   { animation: rail-fill 2.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both; }
-.motion-ready .is-visible .stage-rail-digger { animation: rail-drive 2.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both; }
-.motion-ready .is-visible .stage-rail-digger img { animation: digger-bob 0.35s ease-in-out 0.2s 7 alternate; }
+.motion-ready .is-visible .stage-rail-fill   { animation: rail-fill 3.2s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both; }
+.motion-ready .is-visible .stage-rail-digger { animation: rail-drive 3.2s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both; }
+.motion-ready .is-visible .stage-rail-digger img { animation: digger-bob 0.4s ease-in-out 0.2s 8 alternate; }
 .motion-ready .is-visible .stage-rail-dot {
   transform: scale(1.1);
   box-shadow: 0 0 0 6px color-mix(in srgb, var(--dot-color) 18%, transparent);
