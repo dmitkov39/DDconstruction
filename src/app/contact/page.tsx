@@ -10,7 +10,7 @@ import Footer from './components/Footer';
 const SITE_URL = 'https://www.ddconstructiongp.com';
 
 export const metadata: Metadata = {
-  title: 'Контакти',
+  title: 'Контакти – изкопни услуги в София',
   description:
     'Свържете се с D&D Construction за изкопни услуги в София и Софийска област. Обадете се на +359 878 827 128 или изпратете запитване онлайн. Безплатна оферта до 24 часа.',
   keywords: [

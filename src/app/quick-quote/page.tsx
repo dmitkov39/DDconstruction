@@ -5,7 +5,7 @@ import QuickQuoteInteractive from './components/QuickQuoteInteractive';
 const SITE_URL = 'https://www.ddconstructiongp.com';
 
 export const metadata: Metadata = {
-  title: 'Бърза Оферта',
+  title: 'Безплатна оферта за изкопни работи',
   description:
     'Получете безплатна предварителна оценка за изкопни дейности, заравняване на терени, почистване на обекти и транспорт на материали. Бързо и лесно онлайн.',
   keywords: [

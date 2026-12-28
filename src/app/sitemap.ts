@@ -4,7 +4,7 @@ const SITE_URL = 'https://www.ddconstructiongp.com';
 
 // Обновявай тази дата, когато промениш съдържанието на сайта.
 // (new Date() би казвал на Google, че всичко се променя при всеки билд.)
-const LAST_UPDATED = new Date('2026-11-17');
+const LAST_UPDATED = new Date('2026-12-28');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

@@ -1,9 +1,9 @@
 import React from 'react';
 import Link from 'next/link';
-import Script from 'next/script';
 import Header from '@/components/common/Header';
 import Footer from '@/components/common/Footer';
 import Icon from '@/components/ui/AppIcon';
+import HeroImage from '@/components/ui/HeroImage';
 import AppImage from '@/components/ui/AppImage';
 
 /**
@@ -86,26 +86,40 @@ const QuoteButton = () => (
 
 const ServiceHero = ({ hero }: { hero: HeroConfig }) => (
   <section className={`relative overflow-hidden ${NAVY} text-white pt-0 lg:pt-32 pb-12 lg:pb-20`}>
-    <img
+    <HeroImage
+
       src={hero.image}
+
       alt={hero.imageAlt}
+
+      variant="desktop"
+
       width={1600}
+
       height={900}
-      fetchPriority="high"
+
       className="hidden lg:block absolute inset-0 w-full h-full object-cover"
+
     />
     <div className="hidden lg:block absolute inset-0 bg-gradient-to-b from-[#00101f]/80 via-[#00101f]/60 to-[#00101f]/85"></div>
 
     <div className="container mx-auto px-4 relative z-10">
       <div className="max-w-4xl mx-auto text-center space-y-6 lg:space-y-8">
         <div className="relative overflow-hidden -mx-4 px-4 py-14 sm:py-20 lg:m-0 lg:p-0 lg:overflow-visible">
-          <img
+          <HeroImage
+
             src={hero.image}
+
             alt={hero.imageAlt}
+
+            variant="mobile"
+
             width={1600}
+
             height={900}
-            fetchPriority="high"
+
             className="lg:hidden absolute inset-0 w-full h-full object-cover blur-[2px] scale-105"
+
           />
           <div className="lg:hidden absolute inset-0 bg-[#00101f]/55"></div>
           <h1 className="relative z-10 text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-heading font-bold leading-tight">
@@ -338,8 +352,7 @@ const ServicePage = ({ config }: { config: ServicePageConfig }) => {
   return (
     <main className="min-h-screen">
       {config.jsonLd && (
-        <Script
-          id={config.jsonLdId ?? 'ld-json-service'}
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(config.jsonLd) }}
         />

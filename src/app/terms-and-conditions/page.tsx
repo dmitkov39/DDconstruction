@@ -1,10 +1,15 @@
-'use client';
-
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/common/Header';
 import Footer from '@/app/homepage/components/Footer';
 import Icon from '@/components/ui/AppIcon';
+
+export const metadata: Metadata = {
+  title: 'Общи условия',
+  description: 'Общи условия за ползване на услугите на D&D Construction – изкопни работи, оформяне на дворове, ВиК и транспорт в София и региона.',
+  alternates: { canonical: 'https://www.ddconstructiongp.com/terms-and-conditions' },
+};
 
 interface SectionProps {
   title: string;

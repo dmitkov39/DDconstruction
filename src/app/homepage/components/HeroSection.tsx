@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Icon from '@/components/ui/AppIcon';
+import HeroImage from '@/components/ui/HeroImage';
 
 interface HeroSectionProps {
   className?: string;
@@ -12,13 +13,20 @@ const HeroSection = ({ className = '' }: HeroSectionProps) => {
       className={`relative overflow-hidden bg-[#00101f] text-white pt-0 lg:pt-44 pb-12 lg:pb-24 ${className}`}
     >
       {/* Десктоп: снимката е фон зад текста */}
-      <img
+      <HeroImage
+
         src="/assets/images/hero-bg.jpg"
+
         alt="Минибагер Takeuchi TB016 и скид-стий товарач Gehl 4240E на обект"
-        fetchPriority="high"
+
+        variant="desktop"
+
         width={1800}
+
         height={1013}
+
         className="hidden lg:block absolute inset-0 w-full h-full object-cover"
+
       />
       <div className="hidden lg:block absolute inset-0 bg-gradient-to-b from-[#00101f]/80 via-[#00101f]/60 to-[#00101f]/85"></div>
 
@@ -26,13 +34,20 @@ const HeroSection = ({ className = '' }: HeroSectionProps) => {
         <div className="max-w-4xl mx-auto text-center space-y-6 lg:space-y-8">
           {/* Мобилен: заглавието е върху леко замъглена снимка; десктоп: снимката е фон на цялата секция */}
           <div className="relative overflow-hidden -mx-4 px-4 py-14 sm:py-20 lg:m-0 lg:p-0 lg:overflow-visible">
-            <img
+            <HeroImage
+
               src="/assets/images/hero-bg.jpg"
+
               alt="Минибагер Takeuchi TB016 и скид-стий товарач Gehl 4240E на обект"
+
+              variant="mobile"
+
               width={1800}
+
               height={1013}
-              fetchPriority="high"
+
               className="lg:hidden absolute inset-0 w-full h-full object-cover blur-[2px] scale-105"
+
             />
             <div className="lg:hidden absolute inset-0 bg-[#00101f]/55"></div>
             <h1 className="relative z-10 text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-heading font-bold leading-tight">
@@ -69,7 +84,7 @@ const HeroSection = ({ className = '' }: HeroSectionProps) => {
           <ul className="flex flex-col sm:flex-row flex-wrap justify-center gap-x-8 gap-y-3 pt-4 text-sm lg:text-base text-white/90">
             <li className="flex items-center justify-center space-x-2">
               <Icon name="CheckCircleIcon" size={20} className="text-[#ffd23f]" variant="solid" />
-              <span>5.0 в Google · 13 отзива</span>
+              <span>5.0 в Google · 14 отзива</span>
             </li>
             <li className="flex items-center justify-center space-x-2">
               <Icon name="CheckCircleIcon" size={20} className="text-[#ffd23f]" variant="solid" />

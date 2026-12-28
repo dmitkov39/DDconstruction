@@ -8,7 +8,7 @@ import CTASection from './components/CTASection';
 const SITE_URL = 'https://www.ddconstructiongp.com';
 
 export const metadata: Metadata = {
-  title: 'За Нас',
+  title: 'За нас – изкопна фирма със собствена техника',
   description:
     'D&D Construction е основана през 2018 г. Специализирани в изкопни работи, заравняване на терени и почистване на обекти в София и Софийска област. Надеждност, качество и спазване на срокове.',
   keywords: [

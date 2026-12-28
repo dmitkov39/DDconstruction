@@ -13,7 +13,7 @@ export const viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `Оформяне на дворове и изкопни услуги в София | ${BRAND_NAME}`,
+    default: `Изкопни услуги и оформяне на дворове в София | ${BRAND_NAME}`,
     template: `%s | ${BRAND_NAME}`,
   },
   description:
@@ -35,23 +35,20 @@ export const metadata: Metadata = {
   authors: [{ name: BRAND_NAME, url: SITE_URL }],
   creator: BRAND_NAME,
   publisher: BRAND_NAME,
-  alternates: {
-    canonical: SITE_URL,
-  },
   openGraph: {
     type: 'website',
     url: SITE_URL,
     siteName: BRAND_NAME,
     locale: 'bg_BG',
     images: [{ url: '/assets/images/og-image.png', width: 1200, height: 630, alt: 'D&D Construction' }],
-    title: `Оформяне на дворове и изкопни услуги в София | ${BRAND_NAME}`,
+    title: `Изкопни услуги и оформяне на дворове в София | ${BRAND_NAME}`,
     description:
       'Цялостно преобразяване на двора – от първия изкоп до готов двор. Изкопи, стени, дренаж, настилки и засаждане от един изпълнител.',
   },
   twitter: {
     card: 'summary_large_image',
     images: ['/assets/images/og-image.png'],
-    title: `Оформяне на дворове и изкопни услуги в София | ${BRAND_NAME}`,
+    title: `Изкопни услуги и оформяне на дворове в София | ${BRAND_NAME}`,
     description:
       'Цялостно преобразяване на двора в София и региона – от първия изкоп до готов двор.',
   },
