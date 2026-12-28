@@ -37,7 +37,7 @@ const HeroImage = ({ src, alt, variant, className = '', width = 1600, height = 9
         height={height}
         fetchPriority="high"
         decoding="async"
-        className={className}
+        className={`${className} ${isDesktop ? 'hero-kenburns' : ''}`}
       />
     </picture>
   );

@@ -107,12 +107,53 @@ const ServicesOverview = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-          {stages.map((stage) => (
+        <div data-reveal className="max-w-7xl mx-auto">
+          {/* Линия с багер: на десктоп „кара“ от етап 1 до етап 4 и етапите светват един по един */}
+          <div className="hidden lg:grid grid-cols-4 gap-6 mb-10" aria-hidden="true">
+            <div className="col-span-4 relative h-16">
+              {/* линията минава от центъра на първата до центъра на последната колона */}
+              <div className="absolute top-1/2 -translate-y-1/2 left-[12.5%] right-[12.5%] h-1.5 rounded-full bg-border">
+                <div className="stage-rail-fill absolute inset-0 rounded-full bg-gradient-to-r from-primary via-primary to-success"></div>
+                <div className="stage-rail-digger absolute bottom-1 w-16 -translate-x-1/2 z-20">
+                  <img
+                    src="/assets/images/excavator-rail.png"
+                    alt=""
+                    width={160}
+                    height={114}
+                    loading="lazy"
+                    className="w-16 max-w-none h-auto drop-shadow-[0_3px_3px_rgba(0,0,0,0.25)]"
+                  />
+                </div>
+              </div>
+              {stages.map((stage, i) => (
+                <div
+                  key={stage.id}
+                  className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-10"
+                  style={{ left: `${12.5 + i * 25}%` }}
+                >
+                  <div
+                    className="stage-rail-dot w-11 h-11 rounded-full border-2 flex items-center justify-center font-heading font-bold text-lg"
+                    style={
+                      {
+                        '--dot-color': stage.green ? 'var(--color-success)' : 'var(--color-primary)',
+                        '--dot-delay': `${0.2 + (i / 3) * 2.4}s`,
+                      } as React.CSSProperties
+                    }
+                  >
+                    {stage.id}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {stages.map((stage, i) => (
             <Link
               key={stage.id}
               href={stage.href}
-              className="group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col"
+              style={{ '--card-delay': `${0.15 + i * 0.6}s` } as React.CSSProperties}
+              className="stage-card group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-2 flex flex-col"
             >
               <div className="relative h-48 overflow-hidden">
                 <AppImage
@@ -149,6 +190,7 @@ const ServicesOverview = () => {
               </div>
             </Link>
           ))}
+        </div>
         </div>
 
         <div className="text-center mt-12">

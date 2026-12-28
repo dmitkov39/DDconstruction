@@ -1,5 +1,6 @@
 import React from 'react';
 import Icon from '@/components/ui/AppIcon';
+import CountUp from '@/components/ui/CountUp';
 
 interface StatsSectionProps {
   stats: {
@@ -43,7 +44,7 @@ const StatsSection = ({ stats }: StatsSectionProps) => {
               </div>
             </div>
             <div className="text-4xl font-heading font-bold mb-2">
-              {stat.value}+
+              <CountUp value={stat.value} suffix="+" />
             </div>
             <div className="text-sm font-semibold opacity-90">
               {stat.label}
